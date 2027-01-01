@@ -281,7 +281,40 @@ async function init() {
     document.getElementById('hdr-title').textContent = `Hello${clientName ? ', ' + clientName.split(' ')[0] : ''}! 👋`;
 
     // Set max DOB to today
-    document.getElementById('dob').max = new Date().toISOString().split('T')[0];
+    const dobEl = document.getElementById('dob');
+    dobEl.max = new Date().toISOString().split('T')[0];
+
+    // Pre-fill existing values; lock DOB and email if already on record
+    const ex = data.existing || {};
+    if (ex.dateOfBirth) {
+      dobEl.value = ex.dateOfBirth.split('T')[0];
+      dobEl.readOnly = true;
+      dobEl.style.background = '#f1f5f9';
+      dobEl.title = 'Already on record — contact your advisor to update';
+    }
+    const emailEl = document.getElementById('email');
+    if (ex.email) {
+      emailEl.value = ex.email;
+      emailEl.readOnly = true;
+      emailEl.style.background = '#f1f5f9';
+      emailEl.title = 'Already on record — contact your advisor to update';
+    }
+    if (ex.annualIncome)  document.getElementById('income').value  = ex.annualIncome;
+    if (ex.annualSurplus) document.getElementById('surplus').value = ex.annualSurplus;
+    if (ex.idleSavings)   document.getElementById('idle').value    = ex.idleSavings;
+    if (ex.occupationType) document.getElementById('occupation').value = ex.occupationType;
+    if (ex.dependents != null) document.getElementById('dependents').value = ex.dependents;
+    if (ex.monthlyEmi)    document.getElementById('emi').value     = ex.monthlyEmi;
+    if (ex.riskProfile)   selectRisk(ex.riskProfile);
+
+    // Show banner if profile was filled before
+    if (data.profileFilledAt) {
+      const d = new Date(data.profileFilledAt);
+      const banner = document.createElement('div');
+      banner.style.cssText = 'background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:10px 14px;font-size:13px;color:#92400e;margin-bottom:16px;';
+      banner.textContent = `📋 You last filled this on ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}. Fields are pre-filled — update anything that has changed.`;
+      document.getElementById('onboarding-form').prepend(banner);
+    }
 
     show('st-form');
   } catch (e) {
