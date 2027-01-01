@@ -280,9 +280,14 @@ async function init() {
     document.getElementById('hdr-org').textContent = data.orgName || 'Your Advisory Firm';
     document.getElementById('hdr-title').textContent = `Hello${clientName ? ', ' + clientName.split(' ')[0] : ''}! 👋`;
 
-    // Set max DOB to today
+    // Set max DOB to today; anchor calendar 35 years back so picker doesn't open at today
     const dobEl = document.getElementById('dob');
-    dobEl.max = new Date().toISOString().split('T')[0];
+    const today = new Date();
+    dobEl.max = today.toISOString().split('T')[0];
+    const anchor = new Date(today.getFullYear() - 35, today.getMonth(), today.getDate());
+    const anchorVal = anchor.toISOString().split('T')[0];
+    dobEl.value = anchorVal;
+    dobEl.dataset.anchor = anchorVal; // used by submit to detect "not really chosen"
 
     // Pre-fill existing values; lock DOB and email if already on record
     const ex = data.existing || {};
@@ -333,7 +338,7 @@ document.getElementById('onboarding-form').addEventListener('submit', async func
   const body = {};
 
   const dob = f.dateOfBirth.value;
-  if (dob) body.dateOfBirth = dob;
+  if (dob && dob !== f.dateOfBirth.dataset.anchor) body.dateOfBirth = dob;
 
   const income = f.annualIncome.value;
   if (income) body.annualIncome = Number(income);
