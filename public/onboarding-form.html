@@ -178,6 +178,34 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:#F8FAFC;color:#0F172A
           </div>
         </div>
 
+        <!-- Occupation type -->
+        <div class="field">
+          <label for="occupation">Occupation Type <span class="optional">(optional)</span></label>
+          <select id="occupation" name="occupationType">
+            <option value="">— Select —</option>
+            <option value="salaried">Salaried Employee</option>
+            <option value="self_employed">Self-Employed / Freelancer</option>
+            <option value="business_owner">Business Owner</option>
+            <option value="retired">Retired</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <!-- Dependents -->
+        <div class="field">
+          <label for="dependents">Number of Dependents <span class="optional">(optional)</span></label>
+          <input type="number" id="dependents" name="dependents" placeholder="e.g. 2 (spouse + child)" min="0" max="20" step="1">
+        </div>
+
+        <!-- Monthly EMI -->
+        <div class="field">
+          <label for="emi">Total Monthly EMI Commitments <span class="optional">(optional)</span></label>
+          <div class="prefix-wrap">
+            <span class="prefix">₹</span>
+            <input type="number" id="emi" name="monthlyEmi" placeholder="Home loan, car loan, personal loan…" min="0" step="1">
+          </div>
+        </div>
+
         <!-- Lump sum -->
         <div class="field">
           <label>Do you have a lump sum amount available to invest? <span class="optional">(optional)</span></label>
@@ -188,6 +216,18 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:#F8FAFC;color:#0F172A
             </div>
             <div class="toggle-switch"></div>
           </div>
+        </div>
+
+        <!-- Investment goal -->
+        <div class="field">
+          <label for="goal">Primary Financial Goal <span class="optional">(optional)</span></label>
+          <input type="text" id="goal" name="investmentGoals" placeholder="e.g. Retirement at 60, Child's education, Buy a home">
+        </div>
+
+        <!-- Investment horizon -->
+        <div class="field">
+          <label for="horizon">Investment Horizon <span class="optional">(optional)</span></label>
+          <input type="number" id="horizon" name="investmentHorizonYears" placeholder="Years until you need this money" min="1" max="40" step="1">
         </div>
 
         <!-- Risk profile -->
@@ -305,6 +345,21 @@ document.getElementById('onboarding-form').addEventListener('submit', async func
 
   const idle = f.idleSavings.value;
   if (idle) body.idleSavings = Number(idle);
+
+  const occ = f.occupationType?.value;
+  if (occ) body.occupationType = occ;
+
+  const dep = f.dependents?.value;
+  if (dep !== '' && dep != null) body.dependents = Number(dep);
+
+  const emi = f.monthlyEmi?.value;
+  if (emi) body.monthlyEmi = Number(emi);
+
+  const goal = f.investmentGoals?.value;
+  if (goal) body.investmentGoals = goal;
+
+  const horizon = f.investmentHorizonYears?.value;
+  if (horizon) body.investmentHorizonYears = Number(horizon);
 
   if (lumpSum) body.lumpSumAvailable = true;
   if (riskProfile) body.riskProfile = riskProfile;
